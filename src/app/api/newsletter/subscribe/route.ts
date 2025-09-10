@@ -4,6 +4,14 @@ import { resend } from '@/lib/resend'
 
 export async function POST(request: NextRequest) {
   try {
+    // Check if Prisma client is available
+    if (!prisma) {
+      return NextResponse.json(
+        { error: 'Database not configured' },
+        { status: 503 }
+      )
+    }
+
     const { email, name } = await request.json()
 
     if (!email) {
